@@ -1,0 +1,66 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f30b45;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+#image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+    height: 100%;
+    gap: 10px;
+}
+
+.image {
+    width: 30vw; 
+    height: 50vh; 
+    object-fit: cover;
+    opacity: 0;
+    transform: translateY(-200px);
+    transition: opacity 0.5s ease, transform 0.3s ease, filter 0.3s ease;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.image:hover {
+    transform: scale(1.1); 
+    filter: brightness(0.8); 
+    transition: transform 0.3s ease, filter 0.3s ease; 
+}
+
+#gameInProgress1, #gameRunning, #gameInProgress2 {
+    transition: transform 0.1s ease; 
+}
+
+#gameInProgress1 {
+    animation: slide-down-bounce 0.3s ease-out 0.8s forwards;
+}
+
+#gameRunning {
+    animation: slide-down-bounce 0.3s ease-out 1s forwards;
+}
+
+#gameInProgress2 {
+    animation: slide-down-bounce 0.3s ease-out 1.2s forwards;
+}
+
+@keyframes slide-down-bounce {
+    0% {
+        opacity: 0;
+        transform: translateY(-200px);
+    }
+    60% {
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

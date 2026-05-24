@@ -1,0 +1,95 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-image: url('../images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    position: relative;
+    width: 400vh;
+    height: 20vw;
+    padding: 2vw;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    border-radius: 16px;
+    margin-top: -5vh; /* העלאת כל הקלפים למעלה */
+}
+
+.computer-hand, .player-hand {
+    display: flex;
+    justify-content: center;
+    gap: 2vh;
+    height: 15vw;
+    padding: 1vh;
+}
+
+.center-area {
+    display: flex;
+    justify-content: center;
+    gap: 4vh;
+    margin: 5vw 0;
+}
+
+.card, .deck, .opened-card, .discard {
+    width: 19vh;
+    height: 11vw;
+    border-radius: 8px;
+    background-color: white;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.deck {
+    background-image: url('../images/backOfImage.png');
+}
+
+#discard-pile-display {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    height: 100%;
+    overflow: hidden;
+}
+
+.card.selected {
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 15px #ffd700;
+    animation: glowing-card 1.5s infinite;
+}
+
+@keyframes glowing-card {
+    0% { box-shadow: 0 0 5px #ffd700; }
+    50% { box-shadow: 0 0 20px #ffd700; }
+    100% { box-shadow: 0 0 5px #ffd700; }
+}
+
+.discard.selected {
+    border: 3px solid gold;
+    box-shadow: 0 0 20px gold;
+    animation: glowing-discard 1.5s infinite ease-in-out;
+}
+
+@keyframes glowing-discard {
+    0%, 100% { box-shadow: 0 0 10px gold; }
+    50% { box-shadow: 0 0 30px gold; }
+}
+
+.glowing {
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 15px #ffd700;
+    animation: glowing-card 1.5s infinite;
+}
